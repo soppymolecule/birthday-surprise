@@ -1,67 +1,737 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffe8f1">
-<title>Anna's little birthday surprise 💗</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 12%,#fff8fc 0 8%,transparent 34%),radial-gradient(circle at 90% 85%,#ffd8e8 0 5%,transparent 34%),linear-gradient(145deg,#ffeaf2,#f8d9eb 55%,#eadcf7);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#613b56;overflow-x:hidden}
-.card{width:min(100%,480px);padding:30px 22px;border:1px solid #fff9;border-radius:30px;background:#ffffffb8;box-shadow:0 22px 70px #b66c9840;backdrop-filter:blur(12px);text-align:center}
-.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b36c94;font-weight:700}
-h1{font-size:clamp(30px,8vw,43px);line-height:1.12;margin:15px 0 12px;color:#794766}
-p{color:#91627e;line-height:1.6;margin:0 auto 22px}
-.bunny{font-size:46px;margin:18px 0 8px}
-button{border:0;border-radius:999px;padding:15px 29px;background:linear-gradient(135deg,#ffc9df,#f29bc4);color:#713c5b;font-weight:800;font-size:17px;box-shadow:0 9px 25px #e98db755;cursor:pointer}
-button:active{transform:scale(.98)}
-.note{font-size:12px;color:#a77b97;margin-top:16px}
-#videoArea{display:none}
-video{width:100%;border-radius:19px;background:#5b3b54;margin-top:12px;max-height:70vh}
-#videoArea h1{font-size:32px}
-.float{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:3}
-@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Anna's Little Birthday Surprise 🐰🎀</title>
+  <meta property="og:title" content="Anna's Little Birthday Surprise 🐰🎀" />
+  <meta property="og:description" content="A special little birthday surprise made just for you! Turn your sound on." />
+  <meta name="theme-color" content="#fff3e6" />
+  <style>
+    :root {
+      --bg-cream: #fff6ec;
+      --bg-peach: #ffe4cc;
+      --pink: #ff8fb1;
+      --pink-dark: #ff6b9d;
+      --orange: #ff9f43;
+      --text-main: #4a3731;
+      --text-muted: #7c6258;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --border-soft: rgba(255, 160, 122, 0.35);
+      --shadow: 0 18px 45px rgba(255, 143, 177, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top left, #fff8f0 0%, #ffe6d5 48%, #ffdce8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Floating background doodles */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -40px;
+      font-size: 22px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.5;
+      }
+      90% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid rgba(255, 143, 177, 0.4);
+      color: var(--pink-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(255, 143, 177, 0.14);
+    }
+
+    .hero-emoji {
+      font-size: 58px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #422e28;
+    }
+
+    p.subtitle {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 52px;
+      position: relative;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 13px 26px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff9f43 0%, #ff6b9d 100%);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(255, 107, 157, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 26px rgba(255, 107, 157, 0.42);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text-muted);
+      border: 1.5px solid rgba(124, 98, 88, 0.22);
+      padding: 12px 22px;
+      font-size: 15px;
+    }
+
+    .btn-secondary:hover {
+      background: #fff5f0;
+    }
+
+    .sound-hint {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Interactive Cake Stage */
+    .cake-wrap {
+      margin: 18px auto 12px;
+      width: 190px;
+      height: 170px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cake {
+      position: relative;
+      width: 160px;
+      height: 100px;
+    }
+
+    .cake-base {
+      width: 160px;
+      height: 78px;
+      background: linear-gradient(180deg, #ffbfd3 0%, #ff9ab9 100%);
+      border-radius: 18px 18px 14px 14px;
+      position: absolute;
+      bottom: 0;
+      box-shadow: inset 0 -10px 0 rgba(255, 107, 157, 0.25), 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .cake-frosting {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      height: 26px;
+      background: #fff9f2;
+      border-radius: 18px 18px 12px 12px;
+      box-shadow: 0 4px 0 rgba(255, 190, 210, 0.6);
+    }
+
+    .carrot {
+      position: absolute;
+      top: 4px;
+      font-size: 22px;
+    }
+    .carrot.left { left: 26px; transform: rotate(-18deg); }
+    .carrot.right { right: 26px; transform: rotate(18deg); }
+
+    .candle {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 44px;
+      background: repeating-linear-gradient(
+        45deg,
+        #ff9f43,
+        #ff9f43 6px,
+        #fff 6px,
+        #fff 12px
+      );
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 50% 70%, #fff7ad 0%, #ffb703 55%, #fb5607 100%);
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px 6px rgba(255, 183, 3, 0.6);
+      animation: flicker 0.18s infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      to { transform: translateX(-50%) scale(1.06, 0.94) rotate(2deg); }
+    }
+
+    .smoke {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.puff {
+      animation: puffUp 1s ease-out forwards;
+    }
+
+    @keyframes puffUp {
+      0% { opacity: 0.9; transform: translateX(-50%) translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-42px) scale(1.6); }
+    }
+
+    .plate {
+      position: absolute;
+      bottom: -8px;
+      left: -14px;
+      right: -14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(74, 55, 49, 0.12);
+    }
+
+    /* Video Stage */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #1f1715;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 28px rgba(74, 55, 49, 0.16);
+      margin-bottom: 16px;
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 62vh;
+      object-fit: cover;
+    }
+
+    .video-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    /* Envelope Letter Reveal */
+    .letter-box {
+      margin-top: 18px;
+      background: #fffaf4;
+      border: 1.5px dashed rgba(255, 143, 177, 0.6);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: left;
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .letter-box.open {
+      display: block;
+    }
+
+    .letter-box h3 {
+      font-size: 16px;
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+
+    .letter-box p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .letter-sig {
+      margin-top: 10px;
+      font-weight: 700;
+      color: var(--orange);
+      text-align: right;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Polaroid Memory Cards */
+    .memories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 14px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(74, 55, 49, 0.1);
+      transform: rotate(-1.5deg);
+      transition: transform 0.2s ease;
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(1.5deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+    }
+
+    .polaroid-icon {
+      height: 68px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fff0e3, #ffe0ec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .polaroid-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .no-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--pink-dark);
+      font-weight: 600;
+      min-height: 18px;
+    }
+  </style>
 </head>
 <body>
-<main class="card">
-  <section id="intro">
-    <div class="tag">a little surprise made for you</div>
-    <div class="bunny">🐰🎀</div>
-    <h1>Are youu ready Annaaa?</h1>
-    <p>Your little birthday surprise is waiting for youuu 🥹💗</p>
-    <button id="yes">YESSS! 💕</button>
-    <div class="note">P.S. turn your sound on for the surprise 🔊</div>
-  </section>
-  <section id="videoArea">
-    <div class="tag">just for you, Anna 💌</div>
-    <h1>Your surprise is hereee! 🎂</h1>
-    <video id="birthdayVideo" controls playsinline preload="auto">
-      <source src="birthday.mp4" type="video/mp4">
-      Your browser does not support this video.
-    </video>
-    <div class="note">Make sure your sound is on 💗</div>
-  </section>
-</main>
-<script>
-function confetti(){
-  const symbols=['💗','💕','✨','🎀','🐰','💖'];
-  for(let i=0;i<28;i++){
-    const el=document.createElement('span'); el.className='float';
-    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    el.style.left=Math.random()*100+'vw';
-    el.style.animationDuration=(2.5+Math.random()*2)+'s';
-    el.style.fontSize=(14+Math.random()*18)+'px';
-    document.body.appendChild(el); setTimeout(()=>el.remove(),5000);
-  }
-}
-document.getElementById('yes').addEventListener('click',()=>{
-  document.getElementById('intro').style.display='none';
-  document.getElementById('videoArea').style.display='block';
-  confetti();
-  const video=document.getElementById('birthdayVideo');
-  video.play().catch(()=>{ video.controls=true; });
-});
-</script>
+  <div class="floating-bg" id="floating-bg"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="app">
+    <!-- STAGE 1: INTRO -->
+    <section class="card active visible" id="stage-intro">
+      <div class="badge">🐰 made just for you 🎀</div>
+      <div class="hero-emoji">💌</div>
+      <h1 id="intro-title">Are you ready, Anna?</h1>
+      <p class="subtitle">I put together a little birthday surprise just for you. Make sure your sound is turned up!</p>
+
+      <div class="btn-row" id="intro-buttons">
+        <button class="btn btn-primary" id="btn-yes">YESSS! 💕</button>
+        <button class="btn btn-secondary" id="btn-no">Not yet</button>
+      </div>
+      <div class="no-msg" id="no-msg"></div>
+      <div class="sound-hint">🔊 Turn your sound on for the best experience</div>
+    </section>
+
+    <!-- STAGE 2: INTERACTIVE CAKE -->
+    <section class="card" id="stage-cake">
+      <div class="badge">🎂 make a wish</div>
+      <h1>Blow out the candle!</h1>
+      <p class="subtitle">Close your eyes, make a sweet wish, and tap the flame (or the button) to blow it out ✨</p>
+
+      <div class="cake-wrap" id="cake-trigger" title="Tap to blow out the candle!">
+        <div class="cake">
+          <div class="smoke" id="smoke">💨</div>
+          <div class="candle">
+            <div class="flame" id="flame"></div>
+          </div>
+          <div class="cake-base">
+            <div class="cake-frosting"></div>
+            <span class="carrot left">🥕</span>
+            <span class="carrot right">🥕</span>
+          </div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-blow">Blow out candle 💨</button>
+    </section>
+
+    <!-- STAGE 3: VIDEO REVEAL -->
+    <section class="card" id="stage-video">
+      <div class="badge">🎉 happy birthday, <span id="badge-name">Anna</span>!</div>
+      <h1>Your surprise is here! 🐰</h1>
+      <p class="subtitle" style="margin-bottom: 14px;">Sit back, smile, and watch this with sound on 💗</p>
+
+      <div class="video-frame">
+        <video id="birthday-video" playsinline controls preload="metadata">
+          <source src="birthday-video.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <div class="video-actions">
+        <button class="btn btn-primary btn-sm" id="btn-replay">Replay 🔁</button>
+        <button class="btn btn-secondary btn-sm" id="btn-letter">Open Letter 💌</button>
+        <button class="btn btn-secondary btn-sm" id="btn-confetti">More Confetti 🎊</button>
+      </div>
+
+      <div class="letter-box" id="letter-box">
+        <h3 id="letter-heading">Dear Anna,</h3>
+        <p id="letter-body"></p>
+        <div class="letter-sig" id="letter-sig"></div>
+        <div class="memories" id="memories-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================
+    // PERSONALIZE EVERYTHING RIGHT HERE
+    // =========================================
+    const CONFIG = {
+      recipientName: "Anna",
+      videoFile: "birthday-video.mp4", // Put your MP4 file in the same folder with this exact name
+      letterHeading: "Happy Birthday, Anna! 🎀",
+      letterBody:
+        "Wishing you the sweetest day filled with laughter, good food, and all the little things that make you smile. Thank you for always being so awesome—here's to another amazing year ahead!",
+      letterSignature: "— With lots of love 💗",
+      memories: [
+        { icon: "🥕", caption: "Carrot cake vibes" },
+        { icon: "🐰", caption: "Bunny energy" },
+        { icon: "✨", caption: "Best wishes" },
+        { icon: "🎂", caption: "Make a wish!" }
+      ]
+    };
+
+    // Apply config
+    document.getElementById("intro-title").textContent = `Are you ready, ${CONFIG.recipientName}?`;
+    document.getElementById("badge-name").textContent = CONFIG.recipientName;
+    document.getElementById("letter-heading").textContent = CONFIG.letterHeading;
+    document.getElementById("letter-body").textContent = CONFIG.letterBody;
+    document.getElementById("letter-sig").textContent = CONFIG.letterSignature;
+
+    const videoEl = document.getElementById("birthday-video");
+    videoEl.querySelector("source").src = CONFIG.videoFile;
+    videoEl.load();
+
+    const memoriesGrid = document.getElementById("memories-grid");
+    CONFIG.memories.forEach((m) => {
+      const div = document.createElement("div");
+      div.className = "polaroid";
+      div.innerHTML = `<div class="polaroid-icon">${m.icon}</div><div class="polaroid-caption">${m.caption}</div>`;
+      memoriesGrid.appendChild(div);
+    });
+
+    // Floating background emojis
+    const floatContainer = document.getElementById("floating-bg");
+    const icons = ["🐰", "🥕", "🎀", "💗", "✨", "🎂"];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement("span");
+      el.className = "floater";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = 18 + Math.random() * 18 + "px";
+      el.style.animationDuration = 10 + Math.random() * 12 + "s";
+      el.style.animationDelay = Math.random() * 10 + "s";
+      floatContainer.appendChild(el);
+    }
+
+    // Simple built-in confetti engine (no external libraries needed)
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function fireConfetti(count = 100) {
+      const colors = ["#ff8fb1", "#ff9f43", "#ffd166", "#ff6b9d", "#ffffff", "#a0e7e5"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -(Math.random() * 12 + 5),
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+          gravity: 0.28,
+          alpha: 1
+        });
+      }
+      if (!animId) updateConfetti();
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+        p.alpha -= 0.008;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      particles = particles.filter((p) => p.alpha > 0 && p.y < canvas.height + 30);
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(updateConfetti);
+      } else {
+        animId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // Screen transitions
+    function switchStage(fromId, toId) {
+      const from = document.getElementById(fromId);
+      const to = document.getElementById(toId);
+      from.classList.remove("visible");
+      setTimeout(() => {
+        from.classList.remove("active");
+        to.classList.add("active");
+        requestAnimationFrame(() => {
+          to.classList.add("visible");
+        });
+      }, 320);
+    }
+
+    // Stage 1: Playful dodging "Not yet" button
+    const btnNo = document.getElementById("btn-no");
+    const noMsg = document.getElementById("no-msg");
+    const funnyMessages = [
+      "Too slow! Try the other button 😋",
+      "Wrong answer! It's your birthday! 🎀",
+      "Nope, you have to say YESSS! 🐰",
+      "Okay I'm hiding now... 👀"
+    ];
+    let noCount = 0;
+
+    function dodgeNo() {
+      const maxX = 110;
+      const maxY = 40;
+      const rx = (Math.random() - 0.5) * maxX * 2;
+      const ry = (Math.random() - 0.5) * maxY * 2;
+      btnNo.style.transform = `translate(${rx}px, ${ry}px)`;
+      noMsg.textContent = funnyMessages[noCount % funnyMessages.length];
+      noCount++;
+    }
+
+    btnNo.addEventListener("mouseenter", dodgeNo);
+    btnNo.addEventListener("click", dodgeNo);
+
+    // Stage 1 -> Stage 2
+    document.getElementById("btn-yes").addEventListener("click", () => {
+      fireConfetti(70);
+      switchStage("stage-intro", "stage-cake");
+    });
+
+    // Stage 2 -> Stage 3 (blow out candle & play video with sound)
+    let blown = false;
+    function blowOutCandle() {
+      if (blown) return;
+      blown = true;
+      document.getElementById("flame").classList.add("out");
+      document.getElementById("smoke").classList.add("puff");
+      fireConfetti(140);
+
+      setTimeout(() => {
+        switchStage("stage-cake", "stage-video");
+        // Attempt unmuted playback inside user-initiated flow
+        videoEl.currentTime = 0;
+        videoEl.play().catch(() => {
+          // If browser blocks autoplay, controls remain visible for one tap
+        });
+      }, 750);
+    }
+
+    document.getElementById("cake-trigger").addEventListener("click", blowOutCandle);
+    document.getElementById("btn-blow").addEventListener("click", blowOutCandle);
+
+    // Stage 3 actions
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      videoEl.currentTime = 0;
+      videoEl.play();
+      fireConfetti(60);
+    });
+
+    document.getElementById("btn-confetti").addEventListener("click", () => {
+      fireConfetti(120);
+    });
+
+    const letterBox = document.getElementById("letter-box");
+    const btnLetter = document.getElementById("btn-letter");
+    btnLetter.addEventListener("click", () => {
+      const isOpen = letterBox.classList.toggle("open");
+      btnLetter.textContent = isOpen ? "Hide Letter 💌" : "Open Letter 💌";
+      if (isOpen) fireConfetti(50);
+    });
+
+    // Auto-open letter smoothly when video ends
+    videoEl.addEventListener("ended", () => {
+      if (!letterBox.classList.contains("open")) {
+        letterBox.classList.add("open");
+        btnLetter.textContent = "Hide Letter 💌";
+        fireConfetti(90);
+      }
+    });
+  </script>
 </body>
 </html>
