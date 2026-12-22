@@ -3,64 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#24152d">
-<title>A little surprise for you 💗</title>
+<meta name="theme-color" content="#ffe8f1">
+<title>Anna's little birthday surprise 💗</title>
 <style>
-*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 15%,#59304f 0,transparent 35%),linear-gradient(145deg,#171323,#35203c 60%,#542b4a);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;overflow-x:hidden}
-.card{width:min(100%,470px);padding:30px 22px;border:1px solid #ffffff28;border-radius:28px;background:#ffffff12;box-shadow:0 24px 80px #0005;backdrop-filter:blur(12px);text-align:center}
-.tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f8c9df}
-h1{font-size:clamp(30px,8vw,43px);line-height:1.1;margin:16px 0 12px}
-p{color:#f5ddeb;line-height:1.6;margin:0 auto 22px}
-button{border:0;border-radius:999px;padding:15px 28px;background:linear-gradient(135deg,#ffd4e5,#f39ac3);color:#48243c;font-weight:800;font-size:17px;box-shadow:0 9px 25px #ed8bb555;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 12%,#fff8fc 0 8%,transparent 34%),radial-gradient(circle at 90% 85%,#ffd8e8 0 5%,transparent 34%),linear-gradient(145deg,#ffeaf2,#f8d9eb 55%,#eadcf7);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#613b56;overflow-x:hidden}
+.card{width:min(100%,480px);padding:30px 22px;border:1px solid #fff9;border-radius:30px;background:#ffffffb8;box-shadow:0 22px 70px #b66c9840;backdrop-filter:blur(12px);text-align:center}
+.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b36c94;font-weight:700}
+h1{font-size:clamp(30px,8vw,43px);line-height:1.12;margin:15px 0 12px;color:#794766}
+p{color:#91627e;line-height:1.6;margin:0 auto 22px}
+.bunny{font-size:46px;margin:18px 0 8px}
+button{border:0;border-radius:999px;padding:15px 29px;background:linear-gradient(135deg,#ffc9df,#f29bc4);color:#713c5b;font-weight:800;font-size:17px;box-shadow:0 9px 25px #e98db755;cursor:pointer}
 button:active{transform:scale(.98)}
-.heart{font-size:34px;margin:8px 0 18px;animation:pulse 1.4s infinite}
+.note{font-size:12px;color:#a77b97;margin-top:16px}
 #videoArea{display:none}
-video{width:100%;border-radius:18px;background:#120d18;margin-top:12px;max-height:70vh}
-.small{font-size:12px;color:#e9cddd;margin-top:15px}
-.confetti{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards;z-index:3}
-@keyframes pulse{50%{transform:scale(1.12)}}
-@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+video{width:100%;border-radius:19px;background:#5b3b54;margin-top:12px;max-height:70vh}
+#videoArea h1{font-size:32px}
+.float{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:3}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
 </style>
 </head>
 <body>
 <main class="card">
   <section id="intro">
-    <div class="tag">a tiny surprise for you</div>
-    <div class="heart">💗</div>
-    <h1>Are youu ready cutieee?</h1>
-    <p>I have a little something for youuu 🥹🎀</p>
+    <div class="tag">a little surprise made for you</div>
+    <div class="bunny">🐰🎀</div>
+    <h1>Are youu ready Annaaa?</h1>
+    <p>Your little birthday surprise is waiting for youuu 🥹💗</p>
     <button id="yes">YESSS! 💕</button>
-    <div class="small">P.S. turn your sound on 🔊</div>
+    <div class="note">P.S. turn your sound on for the surprise 🔊</div>
   </section>
   <section id="videoArea">
-    <div class="tag">just for you 💌</div>
-    <h1>Here we gooo! 🎂</h1>
+    <div class="tag">just for you, Anna 💌</div>
+    <h1>Your surprise is hereee! 🎂</h1>
     <video id="birthdayVideo" controls playsinline preload="auto">
       <source src="birthday.mp4" type="video/mp4">
       Your browser does not support this video.
     </video>
-    <div class="small">Make sure your sound is on 💗</div>
+    <div class="note">Make sure your sound is on 💗</div>
   </section>
 </main>
 <script>
-const yes = document.getElementById('yes');
-const intro = document.getElementById('intro');
-const area = document.getElementById('videoArea');
-const video = document.getElementById('birthdayVideo');
 function confetti(){
-  const symbols=['💗','💕','✨','🎀','💖'];
-  for(let i=0;i<24;i++){
-    const el=document.createElement('span'); el.className='confetti';
+  const symbols=['💗','💕','✨','🎀','🐰','💖'];
+  for(let i=0;i<28;i++){
+    const el=document.createElement('span'); el.className='float';
     el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
     el.style.left=Math.random()*100+'vw';
     el.style.animationDuration=(2.5+Math.random()*2)+'s';
-    el.style.fontSize=(14+Math.random()*16)+'px';
+    el.style.fontSize=(14+Math.random()*18)+'px';
     document.body.appendChild(el); setTimeout(()=>el.remove(),5000);
   }
 }
-yes.addEventListener('click',()=>{
-  intro.style.display='none'; area.style.display='block'; confetti();
-  video.play().catch(()=>{ video.setAttribute('controls',''); });
+document.getElementById('yes').addEventListener('click',()=>{
+  document.getElementById('intro').style.display='none';
+  document.getElementById('videoArea').style.display='block';
+  confetti();
+  const video=document.getElementById('birthdayVideo');
+  video.play().catch(()=>{ video.controls=true; });
 });
 </script>
 </body>
