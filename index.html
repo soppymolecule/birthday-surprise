@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Anna's Little Birthday Surprise 🐰🎀</title>
   <meta property="og:title" content="Anna's Little Birthday Surprise 🐰🎀" />
-  <meta property="og:description" content="A 7-stage interactive carrot & bunny birthday surprise made just for you! Turn your sound on." />
+  <meta property="og:description" content="An 8-stage interactive carrot & bunny birthday surprise made just for you! Turn your sound on." />
   <meta name="theme-color" content="#fff3e6" />
   <style>
     :root {
@@ -40,6 +40,16 @@
       overflow-x: hidden;
       padding: 20px 16px 40px;
       position: relative;
+      transition: background 0.6s ease;
+    }
+
+    body.starry-mode {
+      background: radial-gradient(circle at top, #1b1736 0%, #121026 55%, #090814 100%);
+      color: #f7f4ff;
+    }
+
+    body.starry-mode .floating-bg {
+      opacity: 0.25;
     }
 
     .floating-bg {
@@ -48,6 +58,7 @@
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
+      transition: opacity 0.5s ease;
     }
 
     .floater {
@@ -793,6 +804,177 @@
     .wish-sent-box h2 { font-size: 20px; color: #422e28; line-height: 1.4; margin-bottom: 6px; }
     .wish-sent-box p { font-size: 13.5px; color: var(--text-muted); }
 
+    /* SCOPED STAGE 8: STARRY NIGHT SPECIAL NOTE */
+    #stage-note.card {
+      background: rgba(24, 21, 56, 0.84);
+      border: 1.5px solid rgba(212, 184, 255, 0.28);
+      box-shadow: 0 22px 55px rgba(4, 3, 14, 0.65);
+      color: #f7f4ff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #stage-note .badge {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 200, 225, 0.35);
+      color: #ffd6e7;
+      box-shadow: none;
+    }
+
+    #stage-note h1 {
+      color: #fff6fc;
+    }
+
+    #stage-note p.subtitle {
+      color: rgba(235, 228, 255, 0.8);
+      margin-bottom: 14px;
+    }
+
+    .starry-heart {
+      font-size: 52px;
+      margin: 4px auto 10px;
+      display: inline-block;
+      filter: drop-shadow(0 0 18px rgba(255, 143, 177, 0.65));
+      animation: bounce 2.4s ease-in-out infinite;
+    }
+
+    .special-note-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: left;
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .special-note-box p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #f8f3ff;
+      margin-bottom: 10px;
+    }
+
+    .special-note-sign {
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffc2dc;
+    }
+
+    .voice-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 200, 225, 0.25);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .voice-play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff9f43 0%, #ff6b9d 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .voice-meta {
+      flex: 1;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .voice-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffe3f0;
+      margin-bottom: 5px;
+    }
+
+    .voice-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .voice-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffd166, #ff6b9d);
+      transition: width 0.15s linear;
+    }
+
+    .voice-time {
+      font-size: 11.5px;
+      color: rgba(247, 244, 255, 0.78);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .stage8-footer-credit {
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(235, 228, 255, 0.72);
+    }
+
+    /* FINAL POP-UP MODAL */
+    .love-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(6, 5, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .love-modal-backdrop.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .love-modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(31, 26, 68, 0.94);
+      border: 1.5px solid rgba(255, 196, 224, 0.35);
+      border-radius: 26px;
+      padding: 26px 20px;
+      text-align: center;
+      color: #fff6fc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .love-modal-card .modal-heart {
+      font-size: 42px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: bounce 1.8s ease-in-out infinite;
+    }
+
+    .love-modal-card h3 {
+      font-size: 18px;
+      line-height: 1.5;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -806,6 +988,9 @@
   <audio id="bg-music" loop preload="auto">
     <source src="bg-music.mp3" type="audio/mpeg" />
   </audio>
+  <audio id="voice-note" preload="metadata">
+    <source src="voice-note.mp3" type="audio/mpeg" />
+  </audio>
   <button class="music-pill" id="music-toggle" title="Toggle music">🎵 Music On</button>
 
   <div class="wish-interlude" id="wish-interlude">
@@ -813,9 +998,21 @@
     <h2>Wish made!</h2>
   </div>
 
+  <div class="love-modal-backdrop" id="love-modal" role="dialog" aria-modal="true">
+    <div class="love-modal-card">
+      <div class="modal-heart">💖</div>
+      <h3>Made specially for Anna, with love from Abdulrehman</h3>
+      <div class="btn-row">
+        <button class="btn btn-secondary btn-sm" id="btn-close-modal" type="button">Close</button>
+        <button class="btn btn-primary btn-sm" id="btn-modal-replay" type="button">Replay from the start</button>
+      </div>
+    </div>
+  </div>
+
   <main class="app">
     <div class="progress-dots" id="progress-dots">
       <div class="dot active"></div>
+      <div class="dot"></div>
       <div class="dot"></div>
       <div class="dot"></div>
       <div class="dot"></div>
@@ -987,10 +1184,45 @@
         <h2>Sent! I hope Allah accepts your wish ❤️</h2>
         <p>Happy Birthday, Anna! Hope your year ahead is full of peace, smiles, and blessings.</p>
         <div class="btn-row" style="margin-top: 16px;">
-          <button class="btn btn-secondary btn-sm" id="btn-copy-note">Copy Birthday Note 📋</button>
-          <button class="btn btn-secondary btn-sm" id="btn-restart">Replay 🔁</button>
+          <button class="btn btn-primary btn-sm" id="btn-to-note" type="button">Read My Special Note 🌙</button>
+          <button class="btn btn-secondary btn-sm" id="btn-copy-note" type="button">Copy Birthday Note 📋</button>
+          <button class="btn btn-secondary btn-sm" id="btn-restart" type="button">Replay 🔁</button>
         </div>
       </div>
+    </section>
+
+    <!-- STAGE 8: STARRY NIGHT SPECIAL NOTE -->
+    <section class="card" id="stage-note">
+      <div class="badge">🌙 last & special note</div>
+      <div class="starry-heart">💫</div>
+      <h1>Written from my heart</h1>
+      <p class="subtitle">Before you go, listen to this and read one last thing.</p>
+
+      <div class="voice-player">
+        <button class="voice-play-btn" id="voice-play-btn" type="button" aria-label="Play voice note">▶</button>
+        <div class="voice-meta">
+          <div class="voice-label">Voice note for Anna (voice-note.mp3)</div>
+          <div class="voice-progress">
+            <div class="voice-progress-fill" id="voice-progress-fill"></div>
+          </div>
+        </div>
+        <div class="voice-time" id="voice-time">0:00</div>
+      </div>
+
+      <div class="special-note-box">
+        <p>
+          I got attached to you so easily and I don't even know when it happened. I care about you more than I ever planned to. You stay on my mind all day, in quiet moments and loud ones too. I notice the little things and they matter to me. I don't have perfect words for how you make me feel, but you're the first thought when I wake up and the last one before I sleep.
+        </p>
+        <p style="margin-bottom:0;">I just love you so much..</p>
+        <div class="special-note-sign">— Abdulrehman</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-love-too" type="button">I love you too ❤️</button>
+        <button class="btn btn-secondary btn-sm" id="btn-note-replay" type="button">Replay 🔁</button>
+      </div>
+
+      <div class="stage8-footer-credit">Made specially for Anna, with love from Abdulrehman</div>
     </section>
   </main>
 
@@ -1000,6 +1232,7 @@
       envelopeLabel: "For Anna • Feb 1st",
       videoFile: "birthday-video.mp4",
       musicFile: "bg-music.mp3",
+      voiceNoteFile: "voice-note.mp3",
       letterHeading: "Happy Birthday, Anna! 🎀",
       letterBody:
         "Wishing you the sweetest day filled with laughter, good food, and all the little things that make you smile. Thank you for always being so awesome—here's to another amazing year ahead, full of happiness and blessings!",
@@ -1031,9 +1264,14 @@
     bgMusic.volume = 0.35;
     bgMusic.load();
 
+    const voiceNote = document.getElementById("voice-note");
+    voiceNote.querySelector("source").src = CONFIG.voiceNoteFile;
+    voiceNote.load();
+
     const musicToggle = document.getElementById("music-toggle");
     let musicStarted = false;
     let musicPausedByUser = false;
+    let musicDuckedForVoice = false;
 
     function updateMusicButton() {
       musicToggle.textContent = bgMusic.paused ? "🔇 Music Off" : "🎵 Music On";
@@ -1065,6 +1303,62 @@
     });
     videoEl.addEventListener("ended", () => {
       if (musicStarted && !musicPausedByUser) startBgMusic();
+    });
+
+    // Voice note player (pauses bg-music on iOS/Safari, restores on pause/end)
+    const voicePlayBtn = document.getElementById("voice-play-btn");
+    const voiceProgressFill = document.getElementById("voice-progress-fill");
+    const voiceTimeEl = document.getElementById("voice-time");
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function playVoiceNote() {
+      if (!bgMusic.paused) {
+        bgMusic.pause();
+        musicDuckedForVoice = true;
+        updateMusicButton();
+      }
+      voiceNote.play().then(() => {
+        voicePlayBtn.textContent = "❚❚";
+      }).catch(() => {
+        voicePlayBtn.textContent = "▶";
+      });
+    }
+
+    function pauseVoiceNote() {
+      voiceNote.pause();
+      voicePlayBtn.textContent = "▶";
+      if (musicDuckedForVoice && musicStarted && !musicPausedByUser) {
+        musicDuckedForVoice = false;
+        startBgMusic();
+      }
+    }
+
+    voicePlayBtn.addEventListener("click", () => {
+      if (voiceNote.paused) playVoiceNote();
+      else pauseVoiceNote();
+    });
+
+    voiceNote.addEventListener("timeupdate", () => {
+      if (voiceNote.duration) {
+        voiceProgressFill.style.width = ((voiceNote.currentTime / voiceNote.duration) * 100) + "%";
+        voiceTimeEl.textContent = formatTime(voiceNote.currentTime);
+      }
+    });
+
+    voiceNote.addEventListener("ended", () => {
+      voicePlayBtn.textContent = "▶";
+      voiceProgressFill.style.width = "0%";
+      voiceTimeEl.textContent = "0:00";
+      if (musicDuckedForVoice && musicStarted && !musicPausedByUser) {
+        musicDuckedForVoice = false;
+        startBgMusic();
+      }
     });
 
     // Polaroids + flip sound
@@ -1227,7 +1521,7 @@
     }
 
     // Stage Navigation
-    const stageOrder = ["stage-intro", "stage-carrots", "stage-cake", "stage-video", "stage-envelope", "stage-scratch", "stage-wish"];
+    const stageOrder = ["stage-intro", "stage-carrots", "stage-cake", "stage-video", "stage-envelope", "stage-scratch", "stage-wish", "stage-note"];
     const dots = document.querySelectorAll("#progress-dots .dot");
 
     function switchStage(fromId, toId) {
@@ -1236,6 +1530,13 @@
       const idx = stageOrder.indexOf(toId);
       dots.forEach((d, i) => d.classList.toggle("active", i === idx));
 
+      if (toId === "stage-note") {
+        document.body.classList.add("starry-mode");
+      } else {
+        document.body.classList.remove("starry-mode");
+        pauseVoiceNote();
+      }
+
       from.classList.remove("visible");
       setTimeout(() => {
         from.classList.remove("active");
@@ -1243,6 +1544,10 @@
         requestAnimationFrame(() => to.classList.add("visible"));
         if (toId === "stage-carrots") startCarrotGame();
         if (toId === "stage-scratch") initScratchCard();
+        if (toId === "stage-note") {
+          playShimmerSound();
+          playVoiceNote();
+        }
       }, 300);
     }
 
@@ -1610,6 +1915,10 @@
       fireConfetti(140);
     });
 
+    document.getElementById("btn-to-note").addEventListener("click", () => {
+      switchStage("stage-wish", "stage-note");
+    });
+
     document.getElementById("btn-copy-note").addEventListener("click", async () => {
       const note = `${CONFIG.letterHeading}
 ${CONFIG.letterBody}
@@ -1622,6 +1931,19 @@ ${CONFIG.letterSignature}`;
     });
 
     document.getElementById("btn-restart").addEventListener("click", () => location.reload());
+
+    // STAGE 8: POP-UP MODAL & REPLAY
+    const loveModal = document.getElementById("love-modal");
+    document.getElementById("btn-love-too").addEventListener("click", () => {
+      playChimeSound();
+      fireConfetti(120);
+      loveModal.classList.add("show");
+    });
+    document.getElementById("btn-close-modal").addEventListener("click", () => {
+      loveModal.classList.remove("show");
+    });
+    document.getElementById("btn-modal-replay").addEventListener("click", () => location.reload());
+    document.getElementById("btn-note-replay").addEventListener("click", () => location.reload());
   </script>
 </body>
 </html>
