@@ -1546,7 +1546,11 @@
         if (toId === "stage-scratch") initScratchCard();
         if (toId === "stage-note") {
           playShimmerSound();
-          playVoiceNote();
+          if (voiceNote.paused) {
+            playVoiceNote();
+          } else {
+            voicePlayBtn.textContent = "❚❚";
+          }
         }
       }, 300);
     }
@@ -1915,9 +1919,37 @@
       fireConfetti(140);
     });
 
+    let pendingVoiceAutoplay = false;
+
+    function triggerVoiceAutoplayFromTap() {
+      pendingVoiceAutoplay = true;
+      if (!bgMusic.paused) {
+        bgMusic.pause();
+        musicDuckedForVoice = true;
+        updateMusicButton();
+      }
+      voiceNote.currentTime = 0;
+      voiceNote.play().then(() => {
+        pendingVoiceAutoplay = false;
+        voicePlayBtn.textContent = "❚❚";
+      }).catch(() => {
+        voicePlayBtn.textContent = "▶";
+      });
+    }
+
     document.getElementById("btn-to-note").addEventListener("click", () => {
+      triggerVoiceAutoplayFromTap();
       switchStage("stage-wish", "stage-note");
     });
+
+    // Retry autoplay once stage transition finishes (and on first touch if Safari blocked it)
+    const origSwitchStage = switchStage;
+    window.addEventListener("touchstart", () => {
+      if (pendingVoiceAutoplay && document.body.classList.contains("starry-mode") && voiceNote.paused) {
+        playVoiceNote();
+        pendingVoiceAutoplay = false;
+      }
+    }, { passive: true });
 
     document.getElementById("btn-copy-note").addEventListener("click", async () => {
       const note = `${CONFIG.letterHeading}
